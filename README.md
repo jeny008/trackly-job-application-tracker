@@ -1,6 +1,6 @@
 # Trackly — Full-Stack Job Application Tracker
 
-A MERN-style capstone project built to meet the Jobaaj Full Stack Web Development project brief. It lets a job seeker register, sign in, create and manage job applications, search/filter records, and view status totals.
+A MERN-style capstone project built Full Stack Web Development project. It lets a job seeker register, sign in, create and manage job applications, search/filter records, and view status totals.
 
 ## Stack
 
