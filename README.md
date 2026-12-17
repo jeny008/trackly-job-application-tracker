@@ -9,6 +9,17 @@ A MERN-style capstone project built to meet the Jobaaj Full Stack Web Developmen
 - **Database:** MongoDB with Mongoose
 - **Authentication:** bcrypt password hashing + signed JWT bearer tokens
 
+## Live Demo
+
+- **Frontend:** https://trackly-job-application-tracker.vercel.app
+- **Backend API:** https://trackly-job-application-tracker.onrender.com/api
+- **API Health:** https://trackly-job-application-tracker.onrender.com/api/health
+
+## Demo Login
+
+- **Email:** trackly.demo@example.com
+- **Password:** Trackly1234
+
 ## Requirements covered
 
 | Brief requirement | Implementation |
