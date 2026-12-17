@@ -7,3 +7,10 @@ client/dist/
 .DS_Store
 *.log
 coverage/
+# IDE files
+.idea/
+.vscode/
+
+# Environment files
+.env.*
+!.env.example
