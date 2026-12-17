@@ -1,41 +1,70 @@
 # Trackly — Full-Stack Job Application Tracker
 
-A MERN-style capstone project built Full Stack Web Development project. It lets a job seeker register, sign in, create and manage job applications, search/filter records, and view status totals.
+A MERN-style full-stack job application tracking platform that helps job seekers manage applications, track interview progress, search and filter records, and monitor application statistics through a centralized dashboard.
 
-## Stack
+## Live Demo
 
-- **Frontend:** React 18, Vite, React Router, Context API, Axios, Lucide icons
-- **Backend:** Node.js (ES modules), Express 4, express-validator, Helmet, CORS, rate limiting
-- **Database:** MongoDB with Mongoose
-- **Authentication:** bcrypt password hashing + signed JWT bearer tokens
+- **Live Frontend (Vercel):** https://trackly-job-application-tracker.vercel.app
+- **Live Backend API (Render):** https://trackly-job-application-tracker.onrender.com/api
+- **API Health Check:** https://trackly-job-application-tracker.onrender.com/api/health
 
-## Requirements covered
+## Demo Login
+
+Use the following credentials to explore the application without creating a new account.
+
+- **Email: trackly.demo@example.com
+- **Password:** Trackly1234
+
+> Note: Replace these placeholders with credentials from a successfully created and tested demo account before submitting the project.
+
+## Features
+
+- User registration and login.
+- Secure password hashing and JWT authentication.
+- Create, read, update, and delete job applications.
+- Search applications by company and job role.
+- Filter applications by status.
+- Dashboard with application status statistics.
+- User-specific application management.
+- Responsive interface for desktop and mobile.
+- Form validation and centralized API error handling.
+
+## Tech Stack
+
+- **Frontend:** React 18, Vite, React Router, Context API, Axios, Lucide icons.
+- **Backend:** Node.js (ES modules), Express 4, express-validator, Helmet, CORS, rate limiting.
+- **Database:** MongoDB with Mongoose.
+- **Authentication:** bcrypt password hashing + signed JWT bearer tokens.
+
+## Requirements Covered
 
 | Brief requirement | Implementation |
 |---|---|
-| Express REST API / CRUD | `GET/POST /api/jobs`, `PUT/DELETE /api/jobs/:id`; routes use `express.Router()` |
-| JSON parsing, validation, error handling | `express.json`, `express-validator`, central error middleware |
-| Authentication | Register/login, bcrypt (12 rounds), JWT, protected routes |
-| User-owned records | Every read/update/delete is scoped to authenticated `user` ID |
-| Database schema | `User` and `JobApplication` Mongoose models with relationship |
+| Express REST API / CRUD | GET/POST /api/jobs, PUT/DELETE /api/jobs/:id using express.Router() |
+| JSON parsing and validation | express.json, express-validator |
+| Centralized error handling | Central error middleware with JSON parsing errors returning HTTP 400 |
+| Authentication | Registration, login, bcrypt password hashing and JWT |
+| User-owned records | All job operations are scoped to authenticated user ID |
+| Database schema | User and JobApplication Mongoose models |
 | React pages | Register, login, dashboard, add and edit application |
 | Routing and global auth | React Router + Context API |
 | Loading/error states | Loading, empty, validation and API error states |
-| Dashboard | Status totals, status filters, company/role search |
-| Responsive | Mobile and desktop layouts |
-| GitHub hygiene | `.gitignore`, `.env.example`, setup/API documentation |
-| Deployment guidance | Vercel/Netlify frontend and Render backend notes below |
+| Dashboard | Status totals, search and status filters |
+| Responsive design | Mobile and desktop layouts |
+| GitHub hygiene | .gitignore, .env.example and documentation |
+| Deployment | Vercel frontend and Render backend |
 
 ## Prerequisites
 
-- Node.js 20 LTS or newer (Node 20+ recommended)
-- npm
-- MongoDB Community Server running locally **or** a MongoDB Atlas connection string
+- Node.js 20 LTS or newer.
+- npm.
+- MongoDB Community Server or MongoDB Atlas connection string.
 
-## Run locally on macOS
+## Run Locally on macOS
 
 1. Unzip the project and open Terminal in the `job-tracker` folder.
-2. Install root helper and both app dependencies:
+
+2. Install root helper and application dependencies:
 
    ```bash
    npm install
@@ -48,24 +77,43 @@ A MERN-style capstone project built Full Stack Web Development project. It lets 
    cp server/.env.example server/.env
    ```
 
-   Edit `server/.env`. For a local MongoDB server, the example URI works if MongoDB is running. For Atlas, replace `MONGODB_URI` with your Atlas connection string. Replace `JWT_SECRET` with a long random secret (at least 32 characters). Keep `.env` private; never commit it.
+   Edit `server/.env`.
 
-4. Configure frontend environment (optional for local default):
+   Configure:
+   - MONGODB_URI
+   - JWT_SECRET
+   - JWT_EXPIRES_IN
+   - CLIENT_URL
+
+   Use a strong random JWT secret of at least 32 characters. Never commit `.env` files.
+
+4. Configure frontend environment (optional for local defaults):
 
    ```bash
    cp client/.env.example client/.env
    ```
 
-5. Start both services from the project root:
+5. Start both services:
 
    ```bash
    npm run dev
    ```
 
-6. Open **http://localhost:5173**. The API runs at **http://localhost:5000**. Health check: **http://localhost:5000/api/health**.
-7. Create your own account on the Register page. No demo user or seeded fake application records are included.
+6. Open the frontend:
 
-### Start services separately
+   **http://localhost:5173**
+
+   Local backend API:
+
+   **http://localhost:5001**
+
+   Local API health check:
+
+   **http://localhost:5001/api/health**
+
+7. Register an account or use the verified demo credentials above.
+
+### Start Services Separately
 
 Backend terminal:
 
@@ -85,33 +133,53 @@ cp .env.example .env
 npm run dev
 ```
 
-## MongoDB setup
+## MongoDB Setup
 
-**Local MongoDB:** Install MongoDB Community Server for macOS and start the service. The configured database `job_tracker` is created automatically on first successful write.
+**Local MongoDB:**
 
-**MongoDB Atlas:** Create a free cluster, create a database user, allow your current IP in Network Access, and copy the Node.js connection string. Put it in `server/.env` as `MONGODB_URI`. Do not put database credentials in frontend variables.
+Install MongoDB Community Server for macOS and start the service. The configured `job_tracker` database is created automatically on the first successful write.
 
-## API reference
+**MongoDB Atlas:**
 
-All protected endpoints require `Authorization: Bearer <JWT>`.
+1. Create a free MongoDB Atlas cluster.
+2. Create a database user.
+3. Configure Network Access.
+4. Copy the Node.js connection string.
+5. Add it to `server/.env` as `MONGODB_URI`.
 
-| Method | Endpoint | Auth | Purpose |
-|---|---|---:|---|
+Never expose database credentials in frontend environment variables.
+
+## API Reference
+
+All protected endpoints require:
+
+```http
+Authorization: Bearer <JWT>
+```
+
+| Method | Endpoint | Authentication | Purpose |
+|---|---|---|---|
 | GET | `/api/health` | No | Health check |
-| POST | `/api/auth/register` | No | Create account (`name`, `email`, `password`) |
-| POST | `/api/auth/login` | No | Login (`email`, `password`) |
+| POST | `/api/auth/register` | No | Create account |
+| POST | `/api/auth/login` | No | User login |
 | GET | `/api/auth/me` | Yes | Current user profile |
-| GET | `/api/jobs` | Yes | List own applications; optional `status` and `search` query params |
-| GET | `/api/jobs/stats` | Yes | Counts by status and total |
+| GET | `/api/jobs` | Yes | List own applications |
+| GET | `/api/jobs/stats` | Yes | Application statistics |
 | POST | `/api/jobs` | Yes | Create application |
 | PUT | `/api/jobs/:id` | Yes | Update own application |
 | DELETE | `/api/jobs/:id` | Yes | Delete own application |
 
-### Application fields
+### Application Fields
 
-`company` (required), `role` (required), `status` (`Applied`, `Interview`, `Offer`, `Rejected`, `Wishlist`), `appliedDate`, `location`, `jobUrl`, `notes`.
+- `company` (required)
+- `role` (required)
+- `status` (Applied, Interview, Offer, Rejected, Wishlist)
+- `appliedDate`
+- `location`
+- `jobUrl`
+- `notes`
 
-Example create body:
+Example create request:
 
 ```json
 {
@@ -125,38 +193,88 @@ Example create body:
 }
 ```
 
-## Security and implementation notes
+## Error Handling
 
-- Passwords are hashed with bcryptjs; plaintext passwords are never stored.
+The backend uses centralized error-handling middleware to return consistent JSON error responses.
+
+- Invalid JSON request bodies return HTTP 400 Bad Request.
+- Validation errors return appropriate client error responses.
+- Authentication failures return HTTP 401 Unauthorized.
+- Missing resources return HTTP 404 Not Found.
+- Unexpected server errors return HTTP 500 Internal Server Error.
+
+Example invalid JSON response:
+
+```json
+{
+  "message": "Invalid JSON format"
+}
+```
+
+## Security and Implementation Notes
+
+- Passwords are hashed using bcryptjs with 12 salt rounds.
+- Plaintext passwords are never stored.
 - JWT secret is read from backend environment variables.
-- Protected job queries are always scoped to the signed-in user, including update and delete operations.
-- Helmet adds common HTTP security headers; API requests are rate limited.
-- Input validation is applied to registration, login, and job creation; Mongoose validates persisted fields.
-- `.env` files and dependencies are excluded by `.gitignore`.
-- This is an educational capstone starter, not a formally audited production service. For production, add automated tests, refresh-token/session strategy, stronger observability, backups, and deployment-specific security review.
+- Protected routes verify JWT tokens.
+- Job queries, updates and deletions are scoped to the authenticated user.
+- Helmet adds common HTTP security headers.
+- API requests are rate limited.
+- Input validation is applied to registration, login and job creation.
+- Mongoose validates persisted database fields.
+- `.env` files and dependencies are excluded through `.gitignore`.
 
-## Deployment outline
+This is an educational capstone project and has not undergone a formal production security audit.
 
-### Backend on Render
+## Deployment
 
-1. Push the repository to a public GitHub repository.
-2. Create a Render **Web Service** from the repository.
-3. Set root directory to `server` (or configure build/start commands from repository root).
-4. Build command: `npm install`; start command: `npm start`.
-5. Add environment variables: `NODE_ENV=production`, `MONGODB_URI`, a strong `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, and `CLIENT_URL` set to the deployed frontend origin.
-6. Deploy and verify `/api/health`.
+### Backend — Render
 
-### Frontend on Vercel or Netlify
+Live backend:
 
-1. Import the same GitHub repository.
-2. Set root directory to `client`.
-3. Build command: `npm run build`; output directory: `dist`.
-4. Add `VITE_API_URL=https://YOUR-BACKEND-DOMAIN/api`.
-5. Deploy. Update backend `CLIENT_URL` to the exact deployed frontend origin and redeploy backend.
+https://trackly-job-application-tracker.onrender.com
 
-For a single-page app, configure the host to rewrite unknown frontend routes to `index.html` so React Router routes load on refresh.
+1. Push the repository to GitHub.
+2. Create a Render Web Service.
+3. Set the root directory to `server`.
+4. Build command: `npm install`.
+5. Start command: `npm start`.
+6. Configure the following environment variables:
 
-## Suggested Git commit sequence
+   - `NODE_ENV=production`
+   - `MONGODB_URI`
+   - `JWT_SECRET`
+   - `JWT_EXPIRES_IN=7d`
+   - `CLIENT_URL=https://trackly-job-application-tracker.vercel.app`
+
+7. Deploy and verify:
+
+   `/api/health`
+
+### Frontend — Vercel
+
+Live frontend:
+
+https://trackly-job-application-tracker.vercel.app
+
+1. Import the GitHub repository into Vercel.
+2. Set the root directory to `client`.
+3. Build command: `npm run build`.
+4. Output directory: `dist`.
+5. Configure:
+
+   ```env
+   VITE_API_URL=https://trackly-job-application-tracker.onrender.com/api
+   ```
+
+6. Deploy the frontend.
+7. Ensure the backend `CLIENT_URL` matches the deployed frontend origin.
+
+For React Router, configure SPA rewrites so direct navigation and page refreshes work correctly.
+
+## Suggested Git Commit Sequence
+
+The following sequence describes logical development stages:
 
 1. `chore: scaffold React and Express apps`
 2. `feat: add MongoDB user and application models`
@@ -164,25 +282,37 @@ For a single-page app, configure the host to rewrite unknown frontend routes to 
 4. `feat: add protected job CRUD API`
 5. `feat: build responsive React dashboard`
 6. `feat: add search filters and status analytics`
-7. `docs: add setup and deployment instructions`
+7. `fix: improve JSON parsing error handling`
+8. `docs: add setup and deployment instructions`
 
-## Project structure
+## Project Structure
 
 ```text
 job-tracker/
 ├── client/                 # React + Vite frontend
 │   └── src/
-│       ├── components/     # Layout, protected route, reusable form
+│       ├── components/     # Reusable UI components
 │       ├── context/        # Authentication Context API
-│       ├── pages/          # Auth, dashboard, add/edit screens
+│       ├── pages/          # Login, register, dashboard
 │       └── services/       # Axios API client
-├── server/                 # Express API
+│
+├── server/                 # Express backend
 │   └── src/
 │       ├── config/         # MongoDB connection
-│       ├── controllers/    # Auth and job business logic
-│       ├── middleware/     # JWT auth, validation, errors
+│       ├── controllers/    # Business logic
+│       ├── middleware/     # Authentication and errors
 │       ├── models/         # Mongoose schemas
 │       └── routes/         # Express routers
+│
 ├── docs/                   # Supporting documentation
+├── package.json
 └── README.md
 ```
+
+## Future Improvements
+
+- Automated unit and integration testing.
+- Refresh-token and session management.
+- Better monitoring and observability.
+- Database backups.
+- Additional security improvements.
