@@ -1,0 +1,16 @@
+node_modules/
+client/node_modules/
+server/node_modules/
+client/dist/
+.env
+.env.local
+.DS_Store
+*.log
+coverage/
+# IDE files
+.idea/
+.vscode/
+
+# Environment files
+.env.*
+!.env.example
