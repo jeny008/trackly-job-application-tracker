@@ -14,3 +14,11 @@ coverage/
 # Environment files
 .env.*
 !.env.example
+
+# Vite cache
+.vite/
+**/.vite/
+
+# Ignore example environment files
+.env.example
+**/.env.example
